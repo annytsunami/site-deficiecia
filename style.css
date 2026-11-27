@@ -1,0 +1,219 @@
+/* =========================================
+   1. Variáveis e Configurações Globais
+   ========================================= */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --accent: #0ea5e9;
+  --border: #cbd5e1;
+  --flash: #fef08a;
+  --flash-border: #ca8a04;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+/* Foco visível de alto contraste para navegação por teclado */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   2. Cabeçalho e Navegação
+   ========================================= */
+header {
+  background-color: var(--surface);
+  border-bottom: 2px solid var(--border);
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+nav {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.5rem 0.85rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus {
+  background-color: #e2e8f0;
+}
+
+/* =========================================
+   3. Layout Principal e Cartões
+   ========================================= */
+main {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  display: grid;
+  gap: 2rem;
+}
+
+.hero,
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.75rem;
+}
+
+.hero h1 {
+  margin-top: 0;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  line-height: 1.25;
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.35rem;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #dbeafe;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.libras-note {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.libras-note a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* =========================================
+   4. Vídeo, Legendas e Transcrição
+   ========================================= */
+video {
+  width: 100%;
+  max-height: 440px;
+  border-radius: 8px;
+  background-color: #000000;
+  display: block;
+}
+
+/* Estilo das legendas nativas do navegador */
+video::cue {
+  background-color: rgba(0, 0, 0, 0.85);
+  color: #ffffff;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.transcript-box {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  background-color: #f1f5f9;
+  border-left: 4px solid var(--primary);
+  border-radius: 6px;
+}
+
+.transcript-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   5. Botões e Alerta Visual
+   ========================================= */
+.btn {
+  background-color: var(--primary);
+  color: #ffffff;
+  border: none;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus {
+  background-color: var(--primary-hover);
+}
+
+.visual-alert {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  font-weight: 600;
+  display: none;
+}
+
+.visual-alert.active {
+  display: block;
+  background-color: var(--flash);
+  border-color: var(--flash-border);
+  animation: pulseFlash 0.6s ease-in-out 3;
+}
+
+@keyframes pulseFlash {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.015);
+  }
+}
+
+/* Respeita a preferência do usuário por menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .visual-alert.active {
+    animation: none;
+  }
+}
